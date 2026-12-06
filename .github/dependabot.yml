@@ -1,0 +1,48 @@
+# Release notification, not auto-upgrade.
+#
+# The job here is NOTICING that a release exists; the version edit itself is
+# trivial. Dependabot preserves bounded NuGet floats (it moves `0.15.*` to
+# `0.17.*` rather than pinning), and B44 packages on the private GitHub
+# Packages feed resolve with the repository's own token.
+#
+# Analyzers arrive only through B44.Standards, so a `b44` PR that moves it
+# SHOULD be expected to fail CI when the analyzers add diagnostics under
+# TreatWarningsAsErrors: that is the review step working. Fix the call sites
+# or tune the rule upstream; never auto-merge it.
+#
+# Godot packages are one engine baseline and move together. A library's
+# GodotSharp version is a floor for every consuming game, so a Godot PR here is
+# a deliberate engine-baseline decision for the whole portfolio, not a routine
+# bump.
+
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps"
+    groups:
+      b44:
+        patterns:
+          - "B44.*"
+      testing:
+        patterns:
+          - "xunit*"
+          - "Microsoft.NET.Test.Sdk"
+      godot:
+        patterns:
+          - "GodotSharp"
+          - "Godot.SourceGenerators"
+          - "Godot.NET.Sdk"
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: "ci"
