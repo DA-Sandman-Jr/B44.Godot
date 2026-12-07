@@ -43,7 +43,7 @@ jobs:
         run: dotnet build B44.Godot.slnx --configuration Release --no-restore -p:Version=$VERSION
 
       - name: Test
-        run: dotnet test B44.Godot.slnx --configuration Release --no-build --verbosity minimal
+        run: dotnet test --solution B44.Godot.slnx --configuration Release --no-build --verbosity minimal
 
       - name: Pack (tests are IsPackable=false)
         run: dotnet pack B44.Godot.slnx --configuration Release --no-build -p:Version=$VERSION --output ./nupkgs
