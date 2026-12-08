@@ -76,9 +76,10 @@ The library compiles against `GodotSharp` with `PrivateAssets="all"`: the
 reference is compile-time only and does not flow to consumers, so a game's
 `Godot.NET.Sdk` supplies the runtime assemblies and the two cannot fight.
 
-Pinned to **4.7.0**, matching the active private consumers' Godot SDK version
-as of 2026-07-30. Godot-side code churns on the engine's release cadence rather
-than ours, which is a stated reason this repository is separate — so raising
+Pinned to **4.7.2**, matching the active private consumers' Godot SDK version
+as of 2026-12-08, when they moved up together from 4.7.0. Godot-side code
+churns on the engine's release cadence rather than ours, which is a stated
+reason this repository is separate — so raising
 the pin is a deliberate act, not a routine dependency bump.
 
 The reusable workflow takes `godot-version` as a **required input with no

@@ -54,7 +54,7 @@ jobs:
   smoke:
     uses: DA-Sandman-Jr/B44.Godot/.github/workflows/reusable-godot-smoke.yml@<sha>
     with:
-      godot-version: '4.7.0'      # required; no default
+      godot-version: '4.7.2'      # required; no default
       project-path: '.'
       smoke-scene: 'res://tests/Smoke.tscn'
 ```
