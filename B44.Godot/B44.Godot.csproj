@@ -71,7 +71,7 @@
     <!-- Compile-time only. The consuming game's Godot.NET.Sdk supplies GodotSharp
          at runtime, and forcing our version into its output would fight the SDK.
          PrivateAssets keeps the reference from flowing to consumers. -->
-    <PackageReference Include="GodotSharp" Version="4.7.0" PrivateAssets="all" />
+    <PackageReference Include="GodotSharp" Version="4.7.2" PrivateAssets="all" />
 
     <!-- The engine-free half. This package is its Godot-side counterpart, so the
          dependency runs one way only: B44.Common never references this. Bounded
@@ -86,7 +86,7 @@
          cover it either; it only sees the game's own declarations.
          Verified 2026-08-01 by reading generated sources on both sides.
          OutputItemType=Analyzer is how a generator is referenced outside the SDK. -->
-    <PackageReference Include="Godot.SourceGenerators" Version="4.7.0"
+    <PackageReference Include="Godot.SourceGenerators" Version="4.7.2"
                       PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
