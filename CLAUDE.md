@@ -76,11 +76,21 @@ The library compiles against `GodotSharp` with `PrivateAssets="all"`: the
 reference is compile-time only and does not flow to consumers, so a game's
 `Godot.NET.Sdk` supplies the runtime assemblies and the two cannot fight.
 
-Pinned to **4.7.2**, matching the active private consumers' Godot SDK version
-as of 2026-12-08, when they moved up together from 4.7.0. Godot-side code
+Pinned to **4.8.0**, matching the active private consumers' Godot SDK version
+as of 2026-12-20, when they moved up together from 4.7.2. Godot-side code
 churns on the engine's release cadence rather than ours, which is a stated
 reason this repository is separate — so raising
 the pin is a deliberate act, not a routine dependency bump.
+
+`GodotSharp` and `Godot.SourceGenerators` move together: generated code calls
+types that only the matching `GodotSharp` declares. `GodotSharp` 4.8 ships only a
+`net10.0` assembly, so the pin also raised this package from `net8.0` to
+`net10.0`. That is a 0.4.0 boundary rather than a 0.3 patch, because older hosts
+break in two different ways. A `net8.0` host fails to restore. A `net10.0` host on
+Godot 4.7 restores and builds, but the engine never calls the packaged `_Ready`
+or `_Process`: the smoke runner prints no marker and the process still exits 0
+(run on Godot 4.7.0, 2026-12-26; 0.3.6 passes there). Those hosts stay on
+`0.3.*`. A missing marker is a failure, never a pass.
 
 The reusable workflow takes `godot-version` as a **required input with no
 default**, so each consuming game owns the version it tests against and this

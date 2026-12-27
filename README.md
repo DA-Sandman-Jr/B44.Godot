@@ -12,6 +12,10 @@ the engine's release cadence without dragging the engine-free packages with it.
 
 Unity integration: [`B44.Unity`](https://github.com/DA-Sandman-Jr/B44.Unity).
 
+**Requirements.** 0.4 needs Godot 4.8 and a `net10.0` game project. On Godot 4.7
+stay on `0.3.*`: a `net10.0` project there still builds against 0.4, but Godot
+never calls the packaged nodes.
+
 Planned work and known defects are tracked in [`BACKLOG.md`](BACKLOG.md).
 
 ## What's in it
@@ -54,7 +58,7 @@ jobs:
   smoke:
     uses: DA-Sandman-Jr/B44.Godot/.github/workflows/reusable-godot-smoke.yml@<sha>
     with:
-      godot-version: '4.7.2'      # required; no default
+      godot-version: '4.8.0'      # required; no default
       project-path: '.'
       smoke-scene: 'res://tests/Smoke.tscn'
 ```
