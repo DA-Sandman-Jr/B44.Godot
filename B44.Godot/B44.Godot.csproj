@@ -1,10 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <!-- net8.0 matches the lowest-targeting private consumer. Raising this
-         would strand a consumer, so it moves only when all of them have. -->
-    <TargetFramework>net8.0</TargetFramework>
+    <!-- GodotSharp 4.8 ships only a net10.0 assembly, so the engine baseline
+         sets this floor. Raising it strands any game host still on an older
+         framework, so it moves only when all of them have. -->
+    <TargetFramework>net10.0</TargetFramework>
     <PackageId>B44.Godot</PackageId>
-    <Version>0.3.6</Version>
+    <Version>0.4.0</Version>
     <Authors>DA-Sandman-Jr</Authors>
     <Company>B44 Labs</Company>
     <Description>Godot-side adapters and headless composition smoke testing for B44 games. The engine-coupled counterpart to the engine-free B44.Common.</Description>
@@ -45,7 +46,7 @@
          surface a game compiles against did not change underneath it. Neither
          substitutes for the other.
 
-         0.3.2 is the latest version actually published to nuget.org, confirmed
+         0.3.6 is the latest version actually published to nuget.org, confirmed
          listed rather than inferred from the tag. The baseline should represent
          the latest published compatibility surface while the next release is
          being developed, and must be advanced after each successful publish: a
@@ -57,7 +58,7 @@
          via `dotnet pack -p:GenerateCompatibilitySuppressionFile=true`, so the
          file is the reviewable list of what was broken on purpose. -->
     <EnablePackageValidation>true</EnablePackageValidation>
-    <PackageValidationBaselineVersion>0.3.5</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion>0.3.6</PackageValidationBaselineVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -71,7 +72,7 @@
     <!-- Compile-time only. The consuming game's Godot.NET.Sdk supplies GodotSharp
          at runtime, and forcing our version into its output would fight the SDK.
          PrivateAssets keeps the reference from flowing to consumers. -->
-    <PackageReference Include="GodotSharp" Version="4.7.2" PrivateAssets="all" />
+    <PackageReference Include="GodotSharp" Version="4.8.0" PrivateAssets="all" />
 
     <!-- The engine-free half. This package is its Godot-side counterpart, so the
          dependency runs one way only: B44.Common never references this. Bounded
@@ -86,7 +87,7 @@
          cover it either; it only sees the game's own declarations.
          Verified 2026-08-01 by reading generated sources on both sides.
          OutputItemType=Analyzer is how a generator is referenced outside the SDK. -->
-    <PackageReference Include="Godot.SourceGenerators" Version="4.7.2"
+    <PackageReference Include="Godot.SourceGenerators" Version="4.8.0"
                       PrivateAssets="all" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
